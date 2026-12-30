@@ -19,10 +19,10 @@ path = "src/lib.rs"
 name = "spasim-matrix"
 path = "src/bin/spasim-matrix.rs"
 
-# No third-party crates: only the two local path dependencies.
+# Registry dependencies: the published matrix-sim and spasim crates.
 [dependencies]
-matrix-sim = { path = "../matrix-sim" }
-spasim = { path = "../../spasim-rust/work" }
+matrix-sim = "0.1"
+spasim = "0.5"
 
 [profile.release]
 opt-level = 3

@@ -6,7 +6,7 @@ decorative.
 
 ## What it does
 
-1. `simrun::probe` drives the real `spasim` universe (`../../spasim-rust/work`):
+1. `simrun::probe` drives the real `spasim` universe (the published `spasim` crate):
    eight ships sign on, form a ring and fly it, and every ship position and
    velocity is recorded. `[real]`
 2. `field::build` samples those velocities onto a 4 x 6 grid of 2 x 2-pixel

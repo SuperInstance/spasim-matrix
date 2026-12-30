@@ -2,7 +2,7 @@
 
 ## What was run
 
-**The field is real.** `spasim-matrix` drives the `spasim` crate (`../../spasim-rust/work`) itself: eight ships sign on, form a ring of radius 4000 world units and fly it for 120 ticks, and every ship position and velocity is recorded (`simrun::probe`, seed 19740301). The velocities are `Heading::forward() * r` read back out of the simulation — no equation was re-derived to stand in for the sim. `[real]`
+**The field is real.** `spasim-matrix` drives the published `spasim` crate itself: eight ships sign on, form a ring of radius 4000 world units and fly it for 120 ticks, and every ship position and velocity is recorded (`simrun::probe`, seed 19740301). The velocities are `Heading::forward() * r` read back out of the simulation — no equation was re-derived to stand in for the sim. `[real]`
 
 **The sampling, the encodings and the metrics are design.** The recorded velocities are integrated over a 4 x 6 grid of 2 x 2-pixel cells (the matrix model's own `Spatial2x2` sub-cell size) with 4 x 4 sub-samples per cell and a Gaussian kernel, then reduced to one direction class (of eight) and one magnitude class (of four) per cell. `[design]`
 
