@@ -264,8 +264,8 @@ mod tests {
     #[test]
     fn hatched_render_round_trips() {
         let mut labels = Labels::default();
-        for i in 0..CELL_COUNT {
-            labels.dir[i] = (i % 8) as u8;
+        for (i, slot) in labels.dir.iter_mut().enumerate() {
+            *slot = (i % 8) as u8;
         }
         let r = render(Encoding::Hatch, &labels);
         assert_eq!(decode_hatch(&r.frames).dir, labels.dir);

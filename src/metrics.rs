@@ -114,8 +114,8 @@ pub fn cell_observation(enc: Encoding, render: &Render, cell: usize) -> u16 {
         Encoding::Hatch => u16::from(encode::cell_bits(&render.frames[0], col, row)),
         Encoding::Pulse => {
             let mut bits = 0u16;
-            for f in 0..encode::PULSE_FRAMES {
-                if encode::cell_majority(&render.frames[f], col, row) {
+            for (f, frame) in render.frames.iter().enumerate().take(encode::PULSE_FRAMES) {
+                if encode::cell_majority(frame, col, row) {
                     bits |= 1 << f;
                 }
             }
@@ -151,8 +151,8 @@ pub fn trial_pairs(enc: Encoding, fields: u32, seed: u64, noise: f64) -> Vec<(u1
         } else {
             render
         };
-        for cell in 0..CELL_COUNT {
-            pairs.push((cell_observation(enc, &render, cell), labels.dir[cell]));
+        for (cell, &dir) in labels.dir.iter().enumerate() {
+            pairs.push((cell_observation(enc, &render, cell), dir));
         }
     }
     pairs
