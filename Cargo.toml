@@ -1,0 +1,28 @@
+[package]
+name = "spasim-matrix"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+description = "E5 host-only experiment: render a real spasim vector field on the 8x13 matrix and measure whether the result is legible or decorative."
+license = "MIT"
+readme = "README.md"
+publish = false
+
+# Standalone workspace: the two path dependencies live outside this directory.
+[workspace]
+
+[lib]
+name = "spasim_matrix"
+path = "src/lib.rs"
+
+[[bin]]
+name = "spasim-matrix"
+path = "src/bin/spasim-matrix.rs"
+
+# No third-party crates: only the two local path dependencies.
+[dependencies]
+matrix-sim = { path = "../matrix-sim" }
+spasim = { path = "../../spasim-rust/work" }
+
+[profile.release]
+opt-level = 3
